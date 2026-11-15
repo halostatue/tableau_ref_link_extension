@@ -194,8 +194,6 @@ defmodule TableauRefLinkExtension do
     }
   end
 
-  defp scan_static_assets(nil), do: {%{}, %{}}
-
   defp scan_static_assets(extra_dir) do
     if File.dir?(extra_dir) do
       assets =

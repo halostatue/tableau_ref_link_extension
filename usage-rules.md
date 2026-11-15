@@ -1,7 +1,7 @@
 # TableauRefLinkExtension Usage Rules
 
-TableauRefLinkExtension is a Tableau extension that resolves reference links to
-pages, posts, and static assets within your Tableau site.
+TableauRefLinkExtension is a Tableau extension that resolves reference links
+to pages, posts, and static assets within your Tableau site.
 
 ## Core Behavior
 
@@ -25,16 +25,17 @@ Colons are automatically added to prefixes if omitted.
 
 ## Reference Link Resolution (`$ref:`)
 
-### Filename Matching (no `/` in path)
+### Filename Matching (No `/` in Path)
 
 ```markdown
 [My Post]($ref:2024-01-15-my-post.md)
 [About Page]($ref:about.md)
 ```
 
-Searches for files with matching filename across all content and static assets.
+Searches for files with matching filename across all content and static
+assets.
 
-### Path Matching (contains `/`)
+### Path Matching (Contains `/`)
 
 ```markdown
 [Specific Post]($ref:_posts/2024-01-15-my-post.md)
@@ -60,34 +61,39 @@ Anchor fragments are preserved in resolved URLs.
 
 Resolves paths directly relative to site base URL without content lookup.
 
-The `$site:` prefix means "site base URL path + this absolute path". For example:
+The `$site:` prefix means "site base URL path + this absolute path". For
+example:
 
 - Site URL `http://example.com` → `$site:file.txt` becomes `/file.txt`
-- Site URL `http://example.com/blog` → `$site:file.txt` becomes `/blog/file.txt`
+- Site URL `http://example.com/blog` → `$site:file.txt` becomes
+  `/blog/file.txt`
 
 ## Resolution Strategy
 
-### For `$ref:` links
+### For `$ref:` Links
 
 1. **Content files** (pages, posts) are checked first
-2. **Static assets** from Tableau's `include_dir` (default: `extra/`) are checked second
+2. **Static assets** from Tableau's `include_dir` (default: `extra/`) are
+   checked second
 3. **Missing references** become `#ref-not-found:path` with warning logged
 4. **Ambiguous matches** (multiple files with same name) use first match with
    warning logged
 
-### For `$site:` links
+### For `$site:` Links
 
 - Path is resolved relative to the site's base URL path
 - No content lookup or validation is performed
 
 ### Base URL Path Impact
 
-The site's base URL path (from Tableau config `url:`) affects ALL resolved links:
+The site's base URL path (from Tableau config `url:`) affects ALL resolved
+links:
 
 - `$ref:` links have the base path prepended to their resolved permalinks
 - `$site:` links have the base path prepended to their specified paths
 
 Examples:
+
 - Site URL `http://example.com` (base path `/`)
   - `$ref:post.md` → `/posts/post`
   - `$site:file.txt` → `/file.txt`
@@ -97,12 +103,12 @@ Examples:
 
 ## Supported HTML Elements
 
-### `href` attribute
+### `href` Attribute
 
 - `<a>` - links
 - `<link>` - stylesheets, alternate links
 
-### `src` attribute
+### `src` Attribute
 
 - `<img>` - images
 - `<audio>`, `<video>` - media
@@ -205,12 +211,12 @@ to disambiguate:
    (default: `extra/`) to be found by `$ref:` resolution. This directory is
    configurable in Tableau's site config.
 
-5. **Anchor fragments**: Anchors are preserved but not validated. Ensure target
-   page has matching anchor ID.
+5. **Anchor fragments**: Anchors are preserved but not validated. Ensure
+   target page has matching anchor ID.
 
 6. **Base URL path confusion**: Remember that both `$ref:` and `$site:` links
-   are automatically prefixed with the site's base URL path. Don't manually add
-   the base path to your links.
+   are automatically prefixed with the site's base URL path. Don't manually
+   add the base path to your links.
 
 ## Resources
 

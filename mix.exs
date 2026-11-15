@@ -1,13 +1,12 @@
 defmodule TableauRefLinkExtension.MixProject do
   use Mix.Project
 
-  @app :tableau_ref_link_extension
   @project_url "https://github.com/halostatue/tableau_ref_link_extension"
-  @version "1.0.0"
+  @version "1.0.1"
 
   def project do
     [
-      app: @app,
+      app: :tableau_ref_link_extension,
       description: "A Reference Link Resolution Extension for Tableau",
       version: @version,
       source_url: @project_url,
@@ -22,16 +21,17 @@ defmodule TableauRefLinkExtension.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix, :ex_unit],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    [extra_applications: [:logger]]
   end
 
   def cli do
@@ -64,35 +64,36 @@ defmodule TableauRefLinkExtension.MixProject do
   defp deps do
     [
       {:floki, "~> 0.36"},
-      {:tableau, "~> 0.30"},
+      {:tableau, "~> 0.30", optional: true},
+      {:mdex, "~> 0.14", optional: true},
       {:temple, "~> 0.14", optional: true},
+      {:castore, "~> 1.0", only: [:test]},
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false}
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
+      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.14", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
   defp docs do
     [
-      main: "TableauRefLinkExtension",
+      main: "readme",
       extras: [
         "README.md",
-        "CONTRIBUTING.md": [filename: "CONTRIBUTING.md", title: "Contributing"],
-        "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT.md", title: "Code of Conduct"],
-        "CHANGELOG.md": [filename: "CHANGELOG.md", title: "CHANGELOG"],
-        "LICENCE.md": [filename: "LICENCE.md", title: "Licence"],
-        "licences/APACHE-2.0.txt": [
-          filename: "APACHE-2.0.txt",
-          title: "Apache License, version 2.0"
-        ],
-        "licences/dco.txt": [filename: "dco.txt", title: "Developer Certificate of Origin"],
-        "usage-rules.md": [filename: "usage-rules.md", title: "Agent Usage Rules"]
+        "CONTRIBUTING.md": [filename: "CONTRIBUTING", title: "Contributing"],
+        "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT", title: "Code of Conduct"],
+        "CHANGELOG.md": [filename: "CHANGELOG", title: "CHANGELOG"],
+        "LICENCE.md": [filename: "LICENCE", title: "Licence"],
+        "licences/APACHE-2.0.txt": [filename: "APACHE-2.0", title: "Apache License, version 2.0"],
+        "licences/dco.txt": [filename: "dco", title: "Developer Certificate of Origin"],
+        "usage-rules.md": [filename: "usage-rules", title: "Agent Usage Rules"]
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}"
+      canonical: "https://tableau-ref-link-extension.hexdocs.pm/"
     ]
   end
 
@@ -100,5 +101,9 @@ defmodule TableauRefLinkExtension.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

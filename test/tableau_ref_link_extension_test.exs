@@ -97,10 +97,15 @@ defmodule TableauRefLinkExtensionTest do
 
       {:ok, result} = TableauRefLinkExtension.pre_build(token)
 
-      assert result.ref_links.content_map.by_path["_posts/2024-01-15-first.md"] == "/posts/2024/01/15/first"
+      assert result.ref_links.content_map.by_path["_posts/2024-01-15-first.md"] ==
+               "/posts/2024/01/15/first"
+
       assert result.ref_links.content_map.by_path["about.md"] == "/about"
       assert result.ref_links.content_map.by_filename["about.md"] == ["/about"]
-      assert result.ref_links.content_map.by_filename["2024-01-15-first.md"] == ["/posts/2024/01/15/first"]
+
+      assert result.ref_links.content_map.by_filename["2024-01-15-first.md"] == [
+               "/posts/2024/01/15/first"
+             ]
     end
 
     test "handles ambiguous filenames" do
@@ -115,7 +120,7 @@ defmodule TableauRefLinkExtensionTest do
 
       {:ok, result} = TableauRefLinkExtension.pre_build(token)
 
-      # All three should be in by_filename under same key
+      # All three should be in `by_filename` under same key
       assert length(result.ref_links.content_map.by_filename["about.md"]) == 3
       assert "/about" in result.ref_links.content_map.by_filename["about.md"]
       assert "/pages/about" in result.ref_links.content_map.by_filename["about.md"]
@@ -183,7 +188,7 @@ defmodule TableauRefLinkExtensionTest do
 
     @tag :tmp_dir
     test "content files take precedence over static assets with same filename", %{tmp_dir: dir} do
-      # Create extra directory with asset that has same basename as content
+      # Create extra directory with asset that has same `basename` as content
       File.mkdir_p!(Path.join([dir, "extra"]))
       File.write!(Path.join([dir, "extra/test.md"]), "# Asset")
 
@@ -195,7 +200,7 @@ defmodule TableauRefLinkExtensionTest do
 
       {:ok, result} = TableauRefLinkExtension.pre_build(token)
 
-      # Both should be in by_filename, with content first
+      # Both should be in `by_filename`, with content first
       filenames = result.ref_links.content_map.by_filename["test.md"]
       assert length(filenames) == 2
       assert hd(filenames) == "/content/test"
@@ -209,7 +214,9 @@ defmodule TableauRefLinkExtensionTest do
         build_token(
           posts: [build_post("2024-01-15-post.md", "/posts/2024/01/15/post")],
           pages: [build_page_item("about.md", "/about")],
-          page_bodies: [build_page(~s(<a href="$ref:2024-01-15-post.md">Link</a>), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<a href="$ref:2024-01-15-post.md">Link</a>), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -222,7 +229,9 @@ defmodule TableauRefLinkExtensionTest do
       token =
         build_token(
           pages: [build_page_item("pages/about.md", "/pages/about")],
-          page_bodies: [build_page(~s(<a href="$ref:pages/about.md">About</a>), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<a href="$ref:pages/about.md">About</a>), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -234,7 +243,9 @@ defmodule TableauRefLinkExtensionTest do
       token =
         build_token(
           pages: [build_page_item("guide.md", "/guide")],
-          page_bodies: [build_page(~s(<a href="$ref:guide.md#section">Guide Section</a>), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<a href="$ref:guide.md#section">Guide Section</a>), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -244,7 +255,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "resolves site references with root base path" do
       token =
-        build_token(page_bodies: [build_page(~s(<a href="$site:downloads/file.pdf">Download</a>), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<a href="$site:downloads/file.pdf">Download</a>), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -255,7 +270,9 @@ defmodule TableauRefLinkExtensionTest do
       token =
         build_token(
           site_config: %{url: "https://example.com/blog"},
-          page_bodies: [build_page(~s(<a href="$site:assets/style.css">Style</a>), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<a href="$site:assets/style.css">Style</a>), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -268,7 +285,9 @@ defmodule TableauRefLinkExtensionTest do
         build_token(
           posts: [build_post("2024-01-15-post.md", "/posts/2024/01/15/post")],
           site_config: %{url: "https://example.com/blog"},
-          page_bodies: [build_page(~s(<a href="$ref:2024-01-15-post.md">Post</a>), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<a href="$ref:2024-01-15-post.md">Post</a>), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -278,7 +297,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "preserves anchors in site references" do
       token =
-        build_token(page_bodies: [build_page(~s(<link href="$site:docs/api.html#intro" />), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<link href="$site:docs/api.html#intro" />), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -287,7 +310,9 @@ defmodule TableauRefLinkExtensionTest do
 
     test "handles missing references" do
       token =
-        build_token(page_bodies: [build_page(~s(<a href="$ref:missing.md">Missing</a>), permalink: "/test")])
+        build_token(
+          page_bodies: [build_page(~s(<a href="$ref:missing.md">Missing</a>), permalink: "/test")]
+        )
 
       log =
         capture_log(fn ->
@@ -376,7 +401,9 @@ defmodule TableauRefLinkExtensionTest do
       token =
         build_token(
           pages: [build_page_item("photo.jpg", "/images/photo.jpg")],
-          page_bodies: [build_page(~s(<img src="$ref:photo.jpg" alt="Photo" />), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<img src="$ref:photo.jpg" alt="Photo" />), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)
@@ -386,7 +413,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms video src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<video src="$site:videos/demo.mp4"></video>), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<video src="$site:videos/demo.mp4"></video>), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -395,7 +426,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms audio src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<audio src="$site:audio/track.mp3"></audio>), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<audio src="$site:audio/track.mp3"></audio>), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -404,7 +439,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms source src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<source src="$site:media/video.webm" />), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<source src="$site:media/video.webm" />), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -413,7 +452,9 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms track src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<track src="$site:captions/en.vtt" />), permalink: "/test")])
+        build_token(
+          page_bodies: [build_page(~s(<track src="$site:captions/en.vtt" />), permalink: "/test")]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -422,7 +463,9 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms embed src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<embed src="$site:content/doc.pdf" />), permalink: "/test")])
+        build_token(
+          page_bodies: [build_page(~s(<embed src="$site:content/doc.pdf" />), permalink: "/test")]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -431,7 +474,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms iframe src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<iframe src="$site:embed/widget.html"></iframe>), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<iframe src="$site:embed/widget.html"></iframe>), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -440,7 +487,11 @@ defmodule TableauRefLinkExtensionTest do
 
     test "transforms script src attributes" do
       token =
-        build_token(page_bodies: [build_page(~s(<script src="$site:js/app.js"></script>), permalink: "/test")])
+        build_token(
+          page_bodies: [
+            build_page(~s(<script src="$site:js/app.js"></script>), permalink: "/test")
+          ]
+        )
 
       {:ok, result} = process_full_pipeline(token)
 
@@ -451,7 +502,9 @@ defmodule TableauRefLinkExtensionTest do
       token =
         build_token(
           pages: [build_page_item("style.css", "/css/style.css")],
-          page_bodies: [build_page(~s(<link rel="stylesheet" href="$ref:style.css" />), permalink: "/test")]
+          page_bodies: [
+            build_page(~s(<link rel="stylesheet" href="$ref:style.css" />), permalink: "/test")
+          ]
         )
 
       {:ok, result} = process_full_pipeline(token)

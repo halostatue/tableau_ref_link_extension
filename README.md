@@ -9,8 +9,8 @@ assets within your Tableau site.
 ## Overview
 
 The reference link extension resolves links prefixed with `$ref:` to a page,
-post, or static asset based on the name. It also supports a `$site:` prefix for
-direct site-relative path resolution.
+post, or static asset based on the name. It also supports a `$site:` prefix
+for direct site-relative path resolution.
 
 ```markdown
 - [My Post]($ref:2024-01-15-my-post.md)
@@ -34,8 +34,8 @@ Colons are automatically added to prefixes if omitted.
 
 ## Installation
 
-TableauRefLinkExtension can be installed by adding `tableau_ref_link_extension`
-to your list of dependencies in `mix.exs`:
+TableauRefLinkExtension can be installed by adding
+`tableau_ref_link_extension` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
