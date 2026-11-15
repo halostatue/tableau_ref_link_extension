@@ -1,13 +1,13 @@
 .ez
+/.config/styles/config/grammars
 /.elixir_ls/
 /.fetch/
 /_build/
 /cover/
 /deps/
 /doc/
-/tmp/
-tableau_reflink_extension-*.tar
-erl_crash.dump
 /priv/plts/
-coveralls.json
 /test/fixtures/_site/
+/tmp/
+erl_crash.dump
+tableau_reflink_extension-*.tar

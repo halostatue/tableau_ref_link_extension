@@ -1,5 +1,5 @@
 defmodule TableauRefLinkExtension.FixtureSiteTest do
-  use ExUnit.Case
+  use ExUnit.Case, async: true
 
   @moduletag :fixture_site
   @moduletag timeout: 60_000

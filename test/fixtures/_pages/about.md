@@ -1,11 +1,11 @@
 ---
-title: About
+title: About this site
 permalink: /about
 ---
 
-# About This Site
+<!-- rumdl-disable MD057 -->
 
-This is a test site for the ref_link extension.
+This is a test site for the `ref_link` extension.
 
 Check out our [posts]($site:posts/index.html).
 

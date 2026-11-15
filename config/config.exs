@@ -3,6 +3,25 @@ import Config
 if config_env() == :test do
   config :elixir, :time_zone_database, Tz.TimeZoneDatabase
 
+  # `mdex_native` selects its NIF variant at compile time; required for engine: :lumis.
+  config :mdex_native, :syntax_highlighter, :lumis
+
+  config :tableau, Tableau.MDExExtension,
+    extension: [
+      table: true,
+      header_id_prefix: "",
+      tasklist: true,
+      strikethrough: true,
+      autolink: true,
+      alerts: true,
+      footnotes: true
+    ],
+    render: [unsafe: true],
+    syntax_highlight: [
+      engine: :lumis,
+      opts: [formatter: {:html_inline, theme: "neovim_dark"}]
+    ]
+
   config :tableau, Tableau.PageExtension,
     enabled: true,
     dir: ["test/fixtures/_pages"],
@@ -19,22 +38,7 @@ if config_env() == :test do
   config :tableau, :config,
     url: "https://example.com/base",
     include_dir: "test/fixtures/extra",
-    out_dir: "test/fixtures/_site",
-    markdown: [
-      mdex: [
-        extension: [
-          table: true,
-          header_ids: "",
-          tasklist: true,
-          strikethrough: true,
-          autolink: true,
-          alerts: true,
-          footnotes: true
-        ],
-        render: [unsafe: true],
-        syntax_highlight: [formatter: {:html_inline, theme: "neovim_dark"}]
-      ]
-    ]
+    out_dir: "test/fixtures/_site"
 
   config :temple,
     engine: EEx.SmartEngine,
